@@ -1,19 +1,25 @@
 import logo from "../assets/TKlogo.png"
-import { FaLinkedin } from "react-icons/fa"
-import { FaGithub } from "react-icons/fa"
-import { FaInstagram } from "react-icons/fa"
 
-const Navbar = () => {
-  return <nav className="mb-10 flex items-center justify-between py-6">
-    <div className="flex flex-shrink-0 items-center">
-      <img className="w-20 l-20" src={logo} alt="logo" />
-    </div>
-    <div className="m-8 flex items-center justify-center gap-4 text-2xl">
-      <a href="https://www.linkedin.com/in/theo-kurniady/"><FaLinkedin/></a>
-      <a href="https://github.com/TKurr"><FaGithub/></a>
-      <a href="https://www.instagram.com/theo_kurr/"><FaInstagram/></a> 
-    </div>
-  </nav>
-}
+const NAV_LINKS = [
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#about", label: "About" },
+  { href: "#contact", label: "Contact" },
+]
 
-export default Navbar;
+const Navbar = () => (
+  <header>
+    <nav className="site-container flex min-h-[var(--header-height)] flex-wrap items-center justify-between gap-x-3 gap-y-1 py-3 sm:py-5" aria-label="Main">
+      <a href="#top" aria-label="Theo Kurniady, back to top" className="shrink-0">
+        <img className="h-auto w-10 sm:w-16" src={logo} alt="" width="2000" height="1252" />
+      </a>
+      <ul className="ml-auto flex flex-wrap items-center justify-end gap-x-3 text-sm text-neutral-300 sm:gap-x-6">
+        {NAV_LINKS.map(({ href, label }) => (
+          <li key={href}><a className="inline-block py-2 hover:text-purple-300" href={href}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </header>
+)
+
+export default Navbar

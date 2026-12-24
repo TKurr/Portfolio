@@ -1,85 +1,52 @@
 import { useState } from "react"
+import { LuChevronDown } from "react-icons/lu"
 import { EXPERIENCES } from "../constants"
 
-const ITEMS_PER_PAGE = 5
+const currentRoles = EXPERIENCES.filter(({ year }) => year === "Present")
+const earlierRoles = EXPERIENCES.filter(({ year }) => year !== "Present")
+const ROLES_PER_PAGE = 5
+const earlierPageCount = Math.ceil(earlierRoles.length / ROLES_PER_PAGE)
+
+const renderRole = ({ year, role, company, description }) => (
+  <li key={`${year}-${role}-${company}`} className="grid gap-1 py-4 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4">
+    <p className="text-sm text-violet-200">{year}</p>
+    <div>
+      <h3 className="item-heading">{role}</h3>
+      <p className="mt-0.5 text-sm text-slate-300">{company}</p>
+      {description && <p className="item-copy mt-2 max-w-2xl">{description}</p>}
+    </div>
+  </li>
+)
 
 const Experience = () => {
-  const [currentPage, setCurrentPage] = useState(1)
-
-  const totalPages = Math.ceil(EXPERIENCES.length / ITEMS_PER_PAGE)
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE
-  const currentExperiences = EXPERIENCES.slice(startIndex, startIndex + ITEMS_PER_PAGE)
-
-  const goToPrevious = () => {
-    setCurrentPage((prev) => Math.max(prev - 1, 1))
-  }
-
-  const goToNext = () => {
-    setCurrentPage((prev) => Math.min(prev + 1, totalPages))
-  }
+  const [page, setPage] = useState(1)
+  const start = (page - 1) * ROLES_PER_PAGE
+  const visibleEarlierRoles = earlierRoles.slice(start, start + ROLES_PER_PAGE)
 
   return (
-    <div className='border-b border-neutral-900 pb-4 lg:mb-35 flex flex-col'>
-      <h2 className="my-20 text-center text-4xl">Organization & Volunteer Experiences</h2>
+    <section id="experience" data-reveal className="site-section section-spacing section-divider grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+      <h2 className="section-heading">Experience</h2>
       <div>
-        {currentExperiences.map((experience, index) => (
-          <div key={index} className="mb-8 flex flex-wrap lg:justify-center">
-            <div className="w-full lg:w-1/4">
-              <p className="text-sm text-neutral-400">{experience.year}</p>
-            </div>
-            <div className="w-full lg:w-3/4 max-w-xl">
-              <h6 className="mb-2 font-semibold">
-                {experience.role} -{" "}
-                <span className="text-sm text-purple-100">{experience.company}</span>
-              </h6>
-              <p className="text-neutral-500">{experience.description}</p>
-            </div>
-          </div>
-        ))}
+        <ul className="divide-y divide-white/10">{currentRoles.map(renderRole)}</ul>
+        <details className="group mt-3 border-t border-white/10">
+          <summary className="inline-link mt-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+            Earlier experience <LuChevronDown className="group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <ul className="mt-3 divide-y divide-white/10">{visibleEarlierRoles.map(renderRole)}</ul>
+          {earlierPageCount > 1 && (
+            <nav className="mt-4 flex flex-wrap items-center gap-3" aria-label="Earlier experience pages">
+              <button className="page-button" type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>
+                Previous
+              </button>
+              <span className="text-sm text-neutral-300" aria-live="polite">Page {page} of {earlierPageCount}</span>
+              <button className="page-button" type="button" disabled={page === earlierPageCount} onClick={() => setPage(page + 1)}>
+                Next
+              </button>
+            </nav>
+          )}
+        </details>
       </div>
-
-      <div className="flex justify-center items-center gap-4 my-8">
-        <button
-          onClick={goToPrevious}
-          disabled={currentPage === 1}
-          className="px-4 py-2 bg-purple-800 text-white rounded disabled:opacity-50"
-        >
-          Previous
-        </button>
-        <span className="text-white">Page {currentPage} of {totalPages}</span>
-        <button
-          onClick={goToNext}
-          disabled={currentPage === totalPages}
-          className="px-4 py-2 bg-purple-800 text-white rounded disabled:opacity-50"
-        >
-          Next
-        </button>
-      </div>
-
-      <div className="flex bg-gradient-to-r from-transparent via-purple-900 to-transparent h-1 w-full" />
-
-      <div className='py-4 lg:mb-35'>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <div className="p-4">
-            <img className="size-20 lg:size-40" src="/kmb.png" alt="KMB ITB" />
-          </div>
-          <div className="p-4">
-            <img className="size-20 lg:size-40" src="/itbjazz.png" alt="ITBJazz" />
-          </div>
-          <div className="p-4">
-            <img className="size-20 lg:size-40" src="/hmif.jpeg" alt="HMIF ITB" />
-          </div>
-          <div className="p-4">
-            <img className="size-20 lg:size-40" src="/itb.png" alt="ITB" />
-          </div>
-          <div className="p-4">
-            <img className="size-20 lg:size-40 rounded-lg" src="/km-itb.jpg" alt="KM-ITB" />
-          </div>
-        </div>
-      </div>
-
-      <div className="flex bg-gradient-to-r from-transparent via-purple-900 to-transparent h-1 w-full" />
-    </div>
+    </section>
   )
 }
 

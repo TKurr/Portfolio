@@ -1,3 +1,11 @@
+import {
+  LuCalculator,
+  LuFileSearch,
+  LuLock,
+  LuShieldCheck,
+  LuShoppingCart,
+  LuSnowflake,
+} from "react-icons/lu";
 import project1 from "../assets/projects/project-1.jpeg";
 import project2 from "../assets/projects/project-2.jpeg";
 import project3 from "../assets/projects/project-3.jpeg";
@@ -25,15 +33,32 @@ import project24 from "../assets/projects/project-24.png";
 import project25 from "../assets/projects/project-25.png";
 import project26 from "../assets/projects/project-26.png";
 import project27 from "../assets/projects/project-27.png";
+import bnpbThumbnail from "../assets/projects/thumbnails/bnpb.webp";
+import fluidThumbnail from "../assets/projects/thumbnails/fluid.webp";
+import neuralNetworkThumbnail from "../assets/projects/thumbnails/neural-network.webp";
+import nimons360Thumbnail from "../assets/projects/thumbnails/nimons360.webp";
+import tejumamaThumbnail from "../assets/projects/thumbnails/tejumama.webp";
 
-export const HERO_CONTENT = `I am a third year undergraduate from Bandung's Institute of Technology with a knack for crafting robust and scalable web applications. I'm currently a Computer Engineering and Science Laboratory Assistant at Bandung's Institute of Technology. Eager to apply skills in programming, problem-solving, and teamwork to contribute to team success..`;
+export const HERO_CONTENT = `I study at Institut Teknologi Bandung and enjoy building web applications and working on the systems behind them.`;
 
-export const ABOUT_TEXT = `I am a dedicated and versatile informatic undergraduate who is aiming to become full stack developer with a passion for creating efficient and user-friendly web applications. As an undergraduate who is aiming to be a full stack developer, I have worked with a variety of technologies like React, Tailwind CSS, PostgreSQL, PHP, etc. My journey in web development began with a deep curiosity for how things work, and it has evolved into a state where I continuously strive to learn and adapt to new challenges. I thrive in collaborative environments and enjoy solving complex problems to deliver high-quality solutions. Other than web developments, I've also worked with programming languages, such as C, C++, python, java, and javascript. Outside of coding, I enjoy staying active and exploring new technologies. To fill my boredom, I like to play games and watch shows`;
+export const ABOUT_TEXT = `I like building software that is easy to use and figuring out what makes it work behind the scenes. My projects span full-stack web apps, distributed systems, and infrastructure. I've also helped design programming assignments and support students as a lab assistant. Outside of coding, I enjoy staying active, playing games, and watching shows.`;
 
 export const EXPERIENCES = [
   {
+    year: "Present",
+    role: "Software Engineer Intern",
+    company: "GDP Labs",
+    description: "Contribute to two projects: one that connects AI assistants to third-party tools and data, and another that brings those assistants to messaging platforms.",
+  },
+  {
+    year: "Present",
+    role: "Lab Assistant",
+    company: "ITB Computational Engineering and Science Laboratory",
+    description: "Help design programming assignments and support students in computing courses.",
+  },
+  {
     year: "2026",
-    role: "IF2211 ALgorithm Strategy Course Assistant",
+    role: "IF2211 Algorithm Strategy Course Assistant",
     company: "ITB Computational Engineering and Science Laboratory",
     description: `Became an assistant of IF2211 course to create various major and minor project assignments and supervise quizzes & exams.`,
   },
@@ -123,17 +148,137 @@ export const EXPERIENCES = [
   },
 ];
 
+export const PROJECT_CATEGORIES = {
+  SOFTWARE: "Software",
+  INFRA: "Infrastructure & DevOps",
+  CRYPTO: "Cryptography",
+  AI_DATA: "AI & Data",
+  ALGORITHMS: "Algorithms",
+  GRAPHICS: "Graphics & Simulation",
+  GAMES: "Games",
+};
+
+const { SOFTWARE, INFRA, CRYPTO, AI_DATA, ALGORITHMS, GRAPHICS, GAMES } = PROJECT_CATEGORIES;
+
 export const PROJECTS = [
   {
+    title: "BNPB Disaster Coordination System",
+    featured: true,
+    categories: [INFRA, SOFTWARE],
+    image: bnpbThumbnail,
+    imageAlt: "Grafana dashboard tracking the satellite wildfire feed",
+    link: "https://github.com/wiwekaputera/IF4031_Tubes_IMade",
+    description:
+      "A distributed system that brings disaster reports and sensor feeds together. I built wildfire ingestion and worked on schema validation, observability, Kubernetes infrastructure, and the GitLab deployment pipeline.",
+    technologies: ["Go", "NATS JetStream", "Kubernetes", "Kyverno", "GitLab CI/CD", "Prometheus", "OpenTelemetry"],
+  },
+  {
     title: "Nimonspedia",
+    featured: true,
+    categories: [SOFTWARE],
     image: project27,
     link: "https://github.com/TKurr/Nimonspedia",
     description:
-      "Fullstack E-commerce utilizing Nginx and Redis on configuring interaction between PHP legacy code and React that implements websocket. While the legacy PHP code implements the usual e-commerce management like tokopedia, the react side implements live update features, like chat, live auction, push notification, and also admin's feature flag.",
-    technologies: ["HTML", "CSS", "PHP", "JavaScript", "React", "Tailwind CSS", "NodeJS", "MySQL", "Websocket", "Docker"],
+      "A marketplace that connects a PHP storefront to React and WebSocket services. I worked on authentication, the database, integration, and live auctions.",
+    technologies: ["HTML", "CSS", "PHP", "JavaScript", "React", "Tailwind CSS", "Node.js", "MySQL", "WebSockets", "Nginx", "Redis", "Docker"],
+  },
+  {
+    title: "Web Akuntansi",
+    featured: true,
+    categories: [SOFTWARE],
+    illustration: LuCalculator,
+    description:
+      "A multi-company accounting app for double-entry bookkeeping. I worked on the general ledger, balance sheet, and CI for tests and container builds.",
+    technologies: ["Vue", "TypeScript", "Express", "PostgreSQL", "Docker Compose"],
+  },
+  {
+    title: "Zhongli Release Verification",
+    categories: [CRYPTO, INFRA],
+    illustration: LuShieldCheck,
+    link: "https://github.com/andi-frame/13523075_13523128_13523154_Tugas3_IF4020",
+    description:
+      "A command-line team project for signing and verifying release artifacts and their software bills of materials in CI/CD.",
+    technologies: ["Python", "CycloneDX", "Docker"],
+  },
+  {
+    title: "FHE Store",
+    categories: [CRYPTO, SOFTWARE],
+    illustration: LuShoppingCart,
+    link: "https://github.com/DaDecky/13523075_13523128_13523154_Tugas4_IF4020",
+    description:
+      "An online store prototype that keeps balances and transactions encrypted on the server and uses TenSEAL to calculate purchase totals.",
+    technologies: ["Python", "TenSEAL", "SQLite", "REST"],
+  },
+  {
+    title: "TK-Cipher",
+    categories: [CRYPTO],
+    illustration: LuLock,
+    link: "https://github.com/filbertengyo/tk_cipher",
+    description:
+      "A cryptography course project that implements an educational block cipher with a command-line interface for file encryption and decryption.",
+    technologies: ["Python"],
+  },
+  {
+    title: "GPU FLIP Fluid Simulator",
+    categories: [GRAPHICS],
+    image: fluidThumbnail,
+    imageAlt: "Benchmark chart comparing CPU and CUDA simulation speed",
+    link: "https://github.com/TKurr/GPU_flip_fluid",
+    description:
+      "A FLIP fluid simulator with a single-threaded CPU reference and a CUDA implementation. Both versions share the same OpenGL renderer and report timing for each simulation stage.",
+    technologies: ["C++", "CUDA", "OpenGL"],
+  },
+  {
+    title: "TejuMama Image Captioning",
+    categories: [AI_DATA],
+    image: tejumamaThumbnail,
+    imageAlt: "Charts comparing the captioning models by scores and inference time",
+    link: "https://github.com/TKurr/Tejumama_Image-Captioning",
+    description:
+      "An image classification and captioning project that trains models in Keras and implements CNN, RNN, and LSTM forward passes from scratch in NumPy.",
+    technologies: ["Python", "NumPy", "Keras", "Jupyter"],
+  },
+  {
+    title: "Nimons360",
+    categories: [SOFTWARE],
+    image: nimons360Thumbnail,
+    imageAlt: "Nimons360 Android map screen with a family member's location marker",
+    link: "https://github.com/andrewtedja/nimons360-android",
+    description:
+      "An Android team project for real-time family location sharing, with GPS updates over WebSockets displayed on a MapLibre map.",
+    technologies: ["Kotlin", "Jetpack Compose", "MapLibre", "WebSockets"],
+  },
+  {
+    title: "Ice Sliding Puzzle Solver",
+    categories: [ALGORITHMS],
+    illustration: LuSnowflake,
+    link: "https://github.com/TKurr/IceSlidingPuzzleSolver",
+    description:
+      "A Python tool that reads puzzle boards, finds paths through sliding-ice puzzles, and visualizes the solution.",
+    technologies: ["Python"],
+  },
+  {
+    title: "Feed-Forward Neural Network (FFNN)",
+    categories: [AI_DATA],
+    image: neuralNetworkThumbnail,
+    imageAlt: "Training and validation loss over 100 epochs",
+    link: "https://github.com/TKurr/feed-forward-neural-network",
+    description:
+      "A feed-forward neural network built from scratch in NumPy, with student placement prediction experiments covering optimizers, regularization, and RMSNorm.",
+    technologies: ["Python", "NumPy", "Jupyter"],
+  },
+  {
+    title: "CV Search with Pattern Matching",
+    categories: [SOFTWARE, ALGORITHMS],
+    illustration: LuFileSearch,
+    link: "https://github.com/TKurr/Tubes3_farrelcarry",
+    description:
+      "A desktop app that extracts text from PDF résumés and searches for keywords using KMP, Boyer–Moore, or Aho–Corasick.",
+    technologies: ["Python", "Flet", "MySQL"],
   },
   {
     title: "Raft Consensus",
+    categories: [INFRA, ALGORITHMS],
     image: project26,
     link: "https://github.com/TKurr/Raft-Consensus",
     description:
@@ -142,6 +287,7 @@ export const PROJECTS = [
   },
   {
     title: "TheoLearning",
+    categories: [AI_DATA],
     image: project25,
     link: "https://github.com/TKurr/TheoLearning",
     description:
@@ -150,6 +296,7 @@ export const PROJECTS = [
   },
   {
     title: "Wumpus Enjoyer",
+    categories: [AI_DATA, ALGORITHMS],
     image: project24,
     link: "https://github.com/TKurr/wumpus-enjoyer",
     description:
@@ -158,6 +305,7 @@ export const PROJECTS = [
   },
   {
     title: "BBC - Big Black Compiler",
+    categories: [SOFTWARE],
     image: project23,
     link: "https://github.com/TKurr/BBC-Tubes-IF2224",
     description:
@@ -166,6 +314,7 @@ export const PROJECTS = [
   },
   {
     title: "IRK Library",
+    categories: [SOFTWARE, CRYPTO, ALGORITHMS],
     image: project22,
     link: "https://github.com/TKurr/IRK-Library",
     description:
@@ -174,6 +323,7 @@ export const PROJECTS = [
   },
   {
     title: "Judol Detector",
+    categories: [SOFTWARE],
     image: project21,
     link: "https://github.com/TKurr/Judol-Detector",
     description:
@@ -182,6 +332,7 @@ export const PROJECTS = [
   },
   {
     title: "2D Shape Side Matcher",
+    categories: [ALGORITHMS],
     image: project20,
     link: "https://github.com/TKurr/2D-Shape-Side-Matching",
     description:
@@ -190,6 +341,7 @@ export const PROJECTS = [
   },
   {
     title: "Quaternion Visualizer",
+    categories: [GRAPHICS],
     image: project19,
     link: "https://github.com/TKurr/QuaternionVisualizer",
     description:
@@ -198,6 +350,7 @@ export const PROJECTS = [
   },
   {
     title: "Color Connect Solver",
+    categories: [ALGORITHMS],
     image: project18,
     link: "https://github.com/TKurr/Makalah_Stima",
     description:
@@ -206,14 +359,15 @@ export const PROJECTS = [
   },
   {
     title: "Camel Up Game",
+    categories: [GAMES],
     image: project17,
-    link: "https://github.com/TheoK13523154/praktikum-if1221-logika-komputasional-sigma-boy", // tubes logkom
     description:
       "A group of 4 project of a recreation of the game 'Camel Up'.",
     technologies: ["Prolog"],
   },
   {
     title: "Dotkom's Chat App",
+    categories: [SOFTWARE],
     image: project16,
     link: "https://github.com/TKurr/Dotkom-Chat", // tubes jarkom
     description:
@@ -222,6 +376,7 @@ export const PROJECTS = [
   },
   {
     title: "Logistic Management App",
+    categories: [SOFTWARE],
     image: project15,
     link: "https://github.com/TKurr/TIT-Logistic-Management", // tubes oop 2
     description:
@@ -230,6 +385,7 @@ export const PROJECTS = [
   },
   {
     title: "RPG Turn Based 'TIT Game'",
+    categories: [GAMES],
     image: project14, 
     link: "https://github.com/TKurr/TIT-game", // tubes oop 1
     description:
@@ -238,14 +394,15 @@ export const PROJECTS = [
   },
   {
     title: "CLI Email Management",
+    categories: [SOFTWARE],
     image: project13,
-    link: "https://github.com/TheoK13523154/if2110-tugas-besar-2024-if2110-03-c", 
     description:
       "A group of 5 project of a command line interface (CLI) application that allows users to manage their emails, including sending, receiving, and deleting emails. The application also provides notifications and statuses for each email, and can be used to send emails to multiple recipients at once. Additionally, users can encrypt and decrypt their emails.",
     technologies: ["C++", "MakeFile"],
   },
   {
     title: "Macrosoft",
+    categories: [SOFTWARE],
     image: project12,
     link: "https://github.com/TKurr/Macrosoft", // tubes os
     description:
@@ -254,6 +411,7 @@ export const PROJECTS = [
   },
   {
     title: "Little Alchemy 2 Recipe Finder",
+    categories: [SOFTWARE, ALGORITHMS],
     image: project11,
     link: "https://github.com/TKurr/Tubes2_dropwlpls",
     description:
@@ -262,6 +420,7 @@ export const PROJECTS = [
   },
   {
     title: "Rush Hour Puzzle Solver",
+    categories: [ALGORITHMS],
     image: project10,
     link: "https://github.com/TKurr/Tucil3_13523126_13523154",
     description:
@@ -270,6 +429,7 @@ export const PROJECTS = [
   },
   {
     title: "Algorithm-based Image Compressor",
+    categories: [ALGORITHMS],
     image: project9,
     link: "https://github.com/TKurr/Tucil2_13523154_13523163",
     description:
@@ -278,6 +438,7 @@ export const PROJECTS = [
   },
   {
     title: "IQ Puzzler Pro Solver",
+    categories: [ALGORITHMS],
     image: project8,
     link: "https://github.com/TKurr/Tucil1_13523154",
     description:
@@ -286,6 +447,7 @@ export const PROJECTS = [
   },
   {
     title: "Algorithm-based Image and Audio Similarity Searcher",
+    categories: [AI_DATA, ALGORITHMS],
     image: project7,
     link: "https://github.com/TKurr/Algeo02-23147",
     description:
@@ -294,6 +456,7 @@ export const PROJECTS = [
   },
   {
     title: "RenovMemo",
+    categories: [SOFTWARE],
     image: project6,
     link: "https://github.com/TKurr/IF2150-2024-K03-G06-RenovMemo",
     description:
@@ -302,6 +465,7 @@ export const PROJECTS = [
   },
   {
     title: "Matrix Calculator",
+    categories: [ALGORITHMS],
     image: project5,
     link: "https://github.com/TKurr/Algeo01-23142",
     description:
@@ -310,6 +474,7 @@ export const PROJECTS = [
   },
   {
     title: "HealthyU",
+    categories: [SOFTWARE],
     image: project4,
     link: "https://github.com/19623248Git/14_HealthyU",
     description:
@@ -318,6 +483,7 @@ export const PROJECTS = [
   },
   {
     title: "Sea Salon",
+    categories: [SOFTWARE],
     image: project3,
     link: "https://github.com/TKurr/Sea-Salon",
     description:
@@ -326,6 +492,7 @@ export const PROJECTS = [
   },
   {
     title: "Youtube Appearance Replica",
+    categories: [SOFTWARE],
     image: project2,
     link: "https://github.com/TKurr/Youtube-Wannabe",
     description:
@@ -334,6 +501,7 @@ export const PROJECTS = [
   },
   {
     title: "Agent P & O.W.C.A Team Mission",
+    categories: [GAMES],
     image: project1,
     link: "https://github.com/Labpro-21/if1210-2024-tubes-k07-f",
     description:
