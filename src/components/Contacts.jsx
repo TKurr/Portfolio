@@ -17,9 +17,9 @@ const Contacts = () => {
           <div><MdOutlineEmail /></div>
           <a className='border-b hover:border-purple-700 hover:text-purple-700' href="https://mail.google.com/mail/?view=cm&fs=1&to=theokurniady12@gmail.com&su=SUBJECT&body=BODY">{CONTACT.email}</a>
         </div>
-        <div className='flex items-center gap-2 mt-2'>
-          <p>Last Update on 08/03/2026</p>
-        </div>
+        <p className='mt-3 text-xs tracking-normal text-neutral-400'>
+          Last updated <time dateTime="2026-12-24">December 24, 2026</time>
+        </p>
       </div>
     </div>
   );
