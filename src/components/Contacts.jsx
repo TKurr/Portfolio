@@ -1,28 +1,26 @@
-import { CONTACT } from '../constants'
-import { MdOutlineEmail } from "react-icons/md";
-import { FaWhatsapp } from "react-icons/fa";
+import { LuArrowUpRight } from "react-icons/lu"
+import { CONTACT } from "../constants"
 
-const Contacts = () => {
-  return (
-    <div className='my-12 flex flex-col items-start'>
-      <h2 className='text-center text-3xl mb-8'>Contact
-        <span className='text-purple-800'> Information</span>
-      </h2>
-      <div className='tracking-tighter'>
-        <div className='flex items-center gap-2'>
-          <div><FaWhatsapp/></div>
-          <p>{CONTACT.phoneNo}</p>
-        </div>
-        <div className='flex items-center gap-2 mt-2'>
-          <div><MdOutlineEmail /></div>
-          <a className='border-b hover:border-purple-700 hover:text-purple-700' href="https://mail.google.com/mail/?view=cm&fs=1&to=theokurniady12@gmail.com&su=SUBJECT&body=BODY">{CONTACT.email}</a>
-        </div>
-        <p className='mt-3 text-xs tracking-normal text-neutral-400'>
+const Contacts = () => (
+  <footer id="contact" data-reveal className="site-section section-spacing section-divider">
+    <div className="site-container flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 className="section-heading">Get in <span className="text-purple-400">touch</span></h2>
+        <a className="inline-link mt-3 break-all" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <p className="mt-1 text-sm text-neutral-400">{CONTACT.phoneNo}</p>
+      </div>
+      <div>
+        <ul className="flex flex-wrap gap-x-4 gap-y-2">
+          <li><a className="inline-link" href="https://github.com/TKurr">GitHub <LuArrowUpRight aria-hidden="true" /></a></li>
+          <li><a className="inline-link" href="https://www.linkedin.com/in/theo-kurniady/">LinkedIn <LuArrowUpRight aria-hidden="true" /></a></li>
+          <li><a className="inline-link" href="https://www.instagram.com/theo_kurr/">Instagram <LuArrowUpRight aria-hidden="true" /></a></li>
+        </ul>
+        <p className="mt-3 text-xs text-neutral-400">
           Last updated <time dateTime="2026-12-24">December 24, 2026</time>
         </p>
       </div>
     </div>
-  );
-};
+  </footer>
+)
 
 export default Contacts

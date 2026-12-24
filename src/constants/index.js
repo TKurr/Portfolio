@@ -39,9 +39,9 @@ import neuralNetworkThumbnail from "../assets/projects/thumbnails/neural-network
 import nimons360Thumbnail from "../assets/projects/thumbnails/nimons360.webp";
 import tejumamaThumbnail from "../assets/projects/thumbnails/tejumama.webp";
 
-export const HERO_CONTENT = `I'm an Informatics Engineering undergraduate at Institut Teknologi Bandung (ITB). I currently work as a Software Engineer Intern at GDP Labs and as a lab assistant at ITB's Computational Engineering and Science Laboratory. I enjoy building web applications and solving problems in collaborative teams.`;
+export const HERO_CONTENT = `I study at Institut Teknologi Bandung and enjoy building web applications and working on the systems behind them.`;
 
-export const ABOUT_TEXT = `I am a dedicated and versatile informatic undergraduate who is aiming to become full stack developer with a passion for creating efficient and user-friendly web applications. As an undergraduate who is aiming to be a full stack developer, I have worked with a variety of technologies like React, Tailwind CSS, PostgreSQL, PHP, etc. My journey in web development began with a deep curiosity for how things work, and it has evolved into a state where I continuously strive to learn and adapt to new challenges. I thrive in collaborative environments and enjoy solving complex problems to deliver high-quality solutions. Other than web developments, I've also worked with programming languages, such as C, C++, python, java, and javascript. Outside of coding, I enjoy staying active and exploring new technologies. To fill my boredom, I like to play games and watch shows`;
+export const ABOUT_TEXT = `I like building software that is easy to use and figuring out what makes it work behind the scenes. My projects span full-stack web apps, distributed systems, and infrastructure. I've also helped design programming assignments and support students as a lab assistant. Outside of coding, I enjoy staying active, playing games, and watching shows.`;
 
 export const EXPERIENCES = [
   {
@@ -51,8 +51,14 @@ export const EXPERIENCES = [
     description: "Contribute to two projects: one that connects AI assistants to third-party tools and data, and another that brings those assistants to messaging platforms.",
   },
   {
+    year: "Present",
+    role: "Lab Assistant",
+    company: "ITB Computational Engineering and Science Laboratory",
+    description: "Help design programming assignments and support students in computing courses.",
+  },
+  {
     year: "2026",
-    role: "IF2211 ALgorithm Strategy Course Assistant",
+    role: "IF2211 Algorithm Strategy Course Assistant",
     company: "ITB Computational Engineering and Science Laboratory",
     description: `Became an assistant of IF2211 course to create various major and minor project assignments and supervise quizzes & exams.`,
   },

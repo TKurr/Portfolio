@@ -1,19 +1,87 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  font-family: "Inter", sans-serif;
+@layer base {
+  :root {
+    --header-height: 4.5rem;
+    color-scheme: dark;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  body {
+    @apply bg-slate-950 text-neutral-300 antialiased;
+    background-image: radial-gradient(ellipse 28rem 23rem at 6% 10%, rgb(255 0 182 / 15%), transparent),
+      radial-gradient(ellipse 28rem 23rem at 94% 10%, rgb(255 255 255 / 10%), transparent);
+    background-attachment: fixed;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-4 outline-violet-300;
+  }
+
+  ::selection {
+    @apply bg-violet-300 text-slate-950;
+  }
 }
 
-body{
-  height: 100%;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-color: #020617;
+@layer components {
+  .site-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-8;
+  }
+
+  .site-section {
+    @apply scroll-mt-6;
+  }
+
+  .hero-viewport {
+    min-height: calc(100svh - var(--header-height));
+  }
+
+  .section-divider {
+    @apply border-t border-white/10;
+  }
+
+  .section-spacing {
+    @apply py-12 sm:py-16;
+  }
+
+  .section-heading {
+    @apply text-3xl font-normal text-neutral-100 sm:text-4xl;
+  }
+
+  .item-heading {
+    @apply text-lg font-semibold leading-snug text-neutral-100;
+  }
+
+  .item-copy {
+    @apply text-base leading-relaxed text-neutral-400;
+  }
+
+  .page-button {
+    @apply rounded bg-purple-800 px-4 py-2 text-sm text-white enabled:hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .inline-link {
+    @apply inline-flex items-center gap-1.5 text-sm font-medium text-violet-200 hover:text-white;
+  }
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-motion > * {
+    transition: opacity 360ms ease, transform 360ms ease;
+  }
+
+  .section-motion.section-outside:not(:focus-within) > * {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
